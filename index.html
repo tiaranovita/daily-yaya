@@ -1,84 +1,676 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8dce8">
-<title>my little progress</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Progress ♡</title>
 <style>
-:root{--pink:#e99bb8;--deep:#a94f76;--pale:#fff4f8;--ink:#493641;--muted:#927d88;--line:#f1dce5;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
-header{padding:25px 20px 20px;background:linear-gradient(135deg,#f9dce8,#fff0f5);border-radius:0 0 28px 28px}
-h1{font-size:25px;margin:0;color:#85415f}header p{margin:5px 0 0;color:#936d7e}
-main{max-width:760px;margin:auto;padding:16px 14px 90px}
-nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:#fff9fb;z-index:3}
-nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--deep);padding:9px 13px;border-radius:18px;font-weight:650}
-nav button.active{background:var(--deep);color:white}
-section{display:none}section.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;margin:0 0 13px;box-shadow:0 5px 18px #9d62700c}
-h2{font-size:18px;margin:0 0 10px;color:#85415f}h3{font-size:15px;margin:0 0 8px}
-.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);background:#fff;width:100%;margin:4px 0 8px}
-textarea{min-height:95px;resize:vertical}
-button{font:inherit;cursor:pointer}.primary{background:var(--deep);color:white;border:0;border-radius:12px;padding:10px 14px;font-weight:650}
-.soft{background:var(--pale);color:var(--deep);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f7edf1}.item:last-child{border:0}
-.item input[type=checkbox]{width:19px;height:19px;accent-color:var(--deep);margin:0}.item span{flex:1}
-.item.done span{text-decoration:line-through;color:#ad9aa3}
-.pill{display:inline-block;background:var(--pale);color:var(--deep);border-radius:30px;padding:4px 10px;font-size:12px}
-.alert{background:#fff5f8;border:1px solid #f2d3df;padding:12px;border-radius:14px;color:#81516a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--pale);padding:12px;border-radius:14px}.stat b{font-size:22px;color:var(--deep);display:block}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}}
+:root {
+  --pink:#f5a9c8;
+  --pink-dark:#df7fa8;
+  --pink-light:#fff0f6;
+  --cream:#fffafd;
+  --text:#604b58;
+  --muted:#a58b99;
+  --white:#fff;
+  --border:#f4dce7;
+  --green:#a9cbb2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#fff7fb;
+  color:var(--text);
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+.cover {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:linear-gradient(145deg,#ffe8f1,#fff9fc,#fce3ee);
+  text-align:center;
+}
+.cover-card {
+  max-width:420px;
+  width:100%;
+  padding:45px 25px;
+  border:1px solid white;
+  border-radius:30px;
+  background:#ffffffb8;
+  box-shadow:0 15px 50px #d98eae25;
+}
+.cover-bow {font-size:65px}
+.cover h1 {font-size:32px;margin:12px 0}
+.cover p {color:var(--muted);line-height:1.7}
+.primary {
+  border:0;
+  border-radius:30px;
+  padding:13px 24px;
+  background:var(--pink);
+  color:white;
+  font-weight:bold;
+  box-shadow:0 5px 15px #e9a5c366;
+}
+.primary:hover {background:var(--pink-dark)}
+.app {max-width:900px;margin:auto;padding:20px 15px 50px}
+header {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:20px;
+}
+.brand {font-size:22px;font-weight:bold}
+.brand small {display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:4px}
+.date-label {font-size:12px;color:var(--muted);text-align:right}
+nav {
+  display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px;
+  scrollbar-width:thin;
+}
+nav button {
+  white-space:nowrap;border:1px solid var(--border);
+  border-radius:25px;padding:10px 14px;background:white;
+  color:var(--text);font-size:12px;
+}
+nav button.active {background:var(--pink);color:white;border-color:var(--pink)}
+.card {
+  background:white;border:1px solid var(--border);
+  border-radius:22px;padding:18px;margin-bottom:14px;
+  box-shadow:0 5px 18px #e8b8cd14;
+}
+h2 {font-size:20px;margin:0 0 7px}
+h3 {font-size:15px;margin:0 0 12px}
+.subtitle {font-size:12px;color:var(--muted);margin-bottom:15px}
+.row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between {justify-content:space-between}
+input,textarea,select {
+  width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--border);background:#fffafd;color:var(--text);
+  outline:none;margin:5px 0;
+}
+textarea {resize:vertical;min-height:90px}
+input:focus,textarea:focus,select:focus {border-color:var(--pink)}
+.small-btn {
+  border:0;border-radius:12px;padding:8px 11px;
+  background:var(--pink-light);color:var(--pink-dark);font-size:12px;
+}
+.danger {background:#fff0f0;color:#d47777}
+.success {background:#edf7ef;color:#679a73}
+.item {
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 0;border-bottom:1px solid #f8eaf0;
+}
+.item:last-child {border-bottom:0}
+.item input[type=checkbox] {width:18px;height:18px;accent-color:var(--pink);margin:2px 0}
+.item-main {flex:1;min-width:0}
+.item-title {font-size:13px;font-weight:bold}
+.item-meta {font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.done {text-decoration:line-through;color:#bbaab3}
+.actions {display:flex;gap:5px;flex-wrap:wrap}
+.progress {
+  height:9px;background:#f9e9f0;border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress span {display:block;height:100%;background:var(--pink);border-radius:20px}
+.stat-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat {padding:15px;border-radius:16px;background:var(--pink-light)}
+.stat strong {display:block;font-size:24px;margin-top:5px}
+.stat small {color:var(--muted)}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-grid .full {grid-column:1/-1}
+.mood-buttons {display:flex;gap:9px;flex-wrap:wrap}
+.mood {
+  border:1px solid var(--border);background:white;
+  border-radius:15px;padding:10px;font-size:22px;
+}
+.mood.selected {background:var(--pink-light);border-color:var(--pink)}
+.entry {
+  background:#fffafd;border:1px solid var(--border);
+  border-radius:15px;padding:13px;margin:10px 0;
+}
+.entry p {font-size:13px;line-height:1.6;white-space:pre-wrap}
+.entry small {color:var(--muted)}
+.empty {text-align:center;padding:22px;color:var(--muted);font-size:13px}
+.tag {font-size:10px;padding:4px 8px;background:var(--pink-light);border-radius:20px;color:var(--pink-dark)}
+footer {text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px) {
+  .stat-grid {grid-template-columns:repeat(4,1fr)}
+  .app {padding-top:28px}
+}
 </style>
 </head>
 <body>
-<header><h1>♡ my little progress</h1><p>pelan-pelan juga tetap maju.</p></header>
-<main>
-<nav id="nav">
-<button class="active" data-tab="today">hari ini</button><button data-tab="schedule">jadwal</button><button data-tab="tasks">tugas & project</button><button data-tab="worship">ibadah</button><button data-tab="journal">mood & journal</button><button data-tab="weekly">rekap</button>
-</nav>
-<section id="today" class="active">
-<div class="card"><h2>hai, kamu! ♡</h2><p id="dateText" class="muted"></p><p>nggak harus sempurna hari ini. pilih satu hal kecil untuk dimulai.</p><div class="grid"><div class="stat"><b id="taskStat">0/0</b><span class="muted">tugas selesai</span></div><div class="stat"><b id="prayerStat">0/5</b><span class="muted">salat hari ini</span></div></div></div>
-<div class="card"><h2>fokus kecil hari ini</h2><div id="todayTasks"></div></div>
-<div class="card"><h2>pengingat lembut</h2><p>istirahat sebentar, minum air, makan teratur, dan jangan terlalu keras sama diri sendiri.</p><button class="soft" id="notifyBtn">aktifkan pengingat istirahat</button><p class="muted" id="notifyStatus">pengingat bekerja selama halaman tetap terbuka.</p></div>
+
+<section class="cover" id="cover">
+  <div class="cover-card">
+    <div class="cover-bow">🎀</div>
+    <h1>my little progress ♡</h1>
+    <p>a little space to organize your days,<br>take care of yourself, and grow slowly.</p>
+    <button class="primary" onclick="startApp()">let's start ♡</button>
+    <p style="font-size:11px;margin-top:25px">small steps are still progress ✿</p>
+  </div>
 </section>
-<section id="schedule"><div class="card"><h2>jadwal harian</h2><p class="muted">atur sesuai kegiatan dan waktu adzan di daerahmu.</p><div id="scheduleList"></div><div class="row"><input id="newTime" type="time" style="width:115px"><input id="newActivity" placeholder="kegiatan..." style="flex:1;min-width:140px"><button class="primary" id="addSchedule">tambah</button></div></div></section>
-<section id="tasks"><div class="card"><h2>checklist tugas & project</h2><div class="row"><input id="taskInput" placeholder="tulis tugas atau project..." style="flex:1;min-width:170px"><button class="primary" id="addTask">tambah</button></div><div id="taskList"></div></div></section>
-<section id="worship"><div class="card"><h2>ibadah harian ♡</h2><p class="muted">centang sesuai yang sudah kamu kerjakan. checklist ini bukan alat untuk menghakimi diri sendiri.</p>
-<div id="periodBox" class="alert"><b>mode haid</b><p style="margin:5px 0 10px">kalau sedang haid, aktifkan mode ini. checklist salat akan disembunyikan dan tidak dihitung sebagai terlewat.</p><div class="row"><button class="primary" id="periodToggle">aktifkan mode haid</button><span class="pill" id="periodStatus">mode haid nonaktif</span></div></div>
-<div id="prayerArea" style="margin-top:14px"><h3>salat 5 waktu</h3><div id="prayerList"></div></div>
-<div id="periodNote" class="alert" style="display:none;margin-top:14px"><b>kamu sedang dalam mode haid 🌷</b><p style="margin:5px 0 0">checklist salat sementara disembunyikan. jadwal, tugas, mood, dan self-care tetap bisa kamu gunakan. matikan mode ini setelah haid selesai.</p></div>
-</div></section>
-<section id="journal"><div class="card"><h2>mood hari ini</h2><p class="muted">pilih yang paling mendekati perasaanmu.</p><div class="row" id="moods"><button class="soft" data-mood="🥰 senang">🥰</button><button class="soft" data-mood="🙂 cukup baik">🙂</button><button class="soft" data-mood="😐 biasa saja">😐</button><button class="soft" data-mood="🥺 sedih">🥺</button><button class="soft" data-mood="😣 cemas">😣</button><button class="soft" data-mood="😴 lelah">😴</button></div><p id="moodSelected" class="muted">belum memilih mood</p><h3>daily journal</h3><textarea id="journalText" placeholder="hari ini aku merasa..., hal kecil yang aku syukuri..., atau apa pun yang ingin ditulis."></textarea><button class="primary" id="saveJournal">simpan catatan hari ini</button><p id="journalStatus" class="muted"></p></div><div class="card"><h2>self-care reminder</h2><div id="careList"></div></div></section>
-<section id="weekly"><div class="card"><h2>rekap progres</h2><p class="muted">ringkasan dari checklist yang kamu simpan di perangkat ini.</p><div class="grid"><div class="stat"><b id="weekTasks">0</b><span class="muted">tugas selesai</span></div><div class="stat"><b id="weekDays">0</b><span class="muted">hari dengan jurnal</span></div></div><p id="weekMessage" style="margin-bottom:0"></p></div></section>
-<footer>data tersimpan di browser/perangkat ini ♡</footer>
+
+<main class="app hidden" id="app">
+<header>
+  <div class="brand">🎀 my little progress <small>your personal daily planner</small></div>
+  <div class="date-label" id="todayLabel"></div>
+</header>
+
+<nav id="navigation">
+  <button class="active" data-tab="home">♡ home</button>
+  <button data-tab="schedule">🕒 jadwal</button>
+  <button data-tab="tasks">📚 tugas</button>
+  <button data-tab="prayer">🤍 ibadah</button>
+  <button data-tab="journal">🌷 journal</button>
+  <button data-tab="care">🧸 self-care</button>
+  <button data-tab="weekly">📊 rekap</button>
+</nav>
+
+<section id="home" class="page">
+  <div class="card">
+    <h2>hello, lovely! ♡</h2>
+    <div class="subtitle" id="greeting"></div>
+    <div class="row between">
+      <span style="font-size:12px">daily progress</span>
+      <strong id="homePercent">0%</strong>
+    </div>
+    <div class="progress"><span id="homeBar" style="width:0%"></span></div>
+    <div class="stat-grid">
+      <div class="stat"><small>jadwal selesai</small><strong id="statSchedule">0/0</strong></div>
+      <div class="stat"><small>tugas selesai</small><strong id="statTasks">0/0</strong></div>
+      <div class="stat"><small>ibadah</small><strong id="statPrayer">0/5</strong></div>
+      <div class="stat"><small>mood hari ini</small><strong id="statMood">—</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>♡ today's little reminder</h3>
+    <p style="font-size:13px;line-height:1.7">Kamu nggak harus menyelesaikan semuanya hari ini. Lakukan satu hal kecil dulu. Istirahat juga bagian dari progresmu. 🌷</p>
+  </div>
+  <div class="card">
+    <h3>✿ jadwal hari ini</h3>
+    <div id="homeSchedule"></div>
+  </div>
+</section>
+
+<section id="schedule" class="page hidden">
+  <div class="card">
+    <h2>daily schedule ♡</h2>
+    <div class="subtitle">atur kegiatanmu dengan ritme yang nyaman.</div>
+    <div class="row between">
+      <label style="font-size:12px">Tanggal kegiatan</label>
+      <input type="date" id="scheduleDate" style="width:auto">
+    </div>
+    <div id="scheduleList"></div>
+  </div>
+  <div class="card">
+    <h3>＋ tambah kegiatan</h3>
+    <form id="scheduleForm">
+      <div class="form-grid">
+        <input type="time" id="scheduleTime" value="09:00" required>
+        <select id="scheduleCategory">
+          <option>Rutinitas</option><option>Kuliah</option><option>Project</option>
+          <option>Ibadah</option><option>Istirahat</option><option>Self-care</option><option>Lainnya</option>
+        </select>
+        <input class="full" id="scheduleTitle" placeholder="Nama kegiatan..." required>
+        <input class="full" id="scheduleNote" placeholder="Catatan (opsional)">
+      </div>
+      <button class="primary" type="submit">simpan kegiatan ♡</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>🔔 pengingat</h3>
+    <p class="subtitle">Pengingat berbunyi selama halaman planner terbuka.</p>
+    <button class="small-btn" onclick="enableNotifications()">aktifkan notifikasi</button>
+    <span id="notificationStatus" class="subtitle"></span>
+  </div>
+</section>
+
+<section id="tasks" class="page hidden">
+  <div class="card">
+    <h2>tasks & projects ♡</h2>
+    <div class="subtitle">nggak perlu dikerjakan sekaligus, satu per satu aja.</div>
+    <div id="taskList"></div>
+  </div>
+  <div class="card">
+    <h3>＋ tambah tugas / project</h3>
+    <form id="taskForm">
+      <input id="taskTitle" placeholder="Nama tugas atau project..." required>
+      <div class="form-grid">
+        <select id="taskType"><option>Tugas kuliah</option><option>Project</option><option>Personal</option></select>
+        <input type="date" id="taskDeadline">
+      </div>
+      <textarea id="taskNote" placeholder="Catatan tambahan (opsional)"></textarea>
+      <button class="primary" type="submit">tambah tugas ♡</button>
+    </form>
+  </div>
+</section>
+
+<section id="prayer" class="page hidden">
+  <div class="card">
+    <h2>ibadah tracker 🤍</h2>
+    <div class="subtitle">pelan-pelan membangun kebiasaan baik, tanpa menyalahkan diri sendiri.</div>
+    <div class="row between">
+      <strong style="font-size:13px">mode haid</strong>
+      <label class="row" style="font-size:12px">
+        <input type="checkbox" id="periodMode" style="width:18px"> aktif
+      </label>
+    </div>
+    <p class="subtitle">Aktifkan saat menstruasi. Checklist salat akan disembunyikan dan tidak dihitung sebagai kewajiban yang terlewat.</p>
+    <div id="prayerContent">
+      <div id="prayerList"></div>
+    </div>
+    <div id="periodMessage" class="empty hidden">🌷 mode haid aktif. Istirahat dan jaga dirimu, ya.</div>
+  </div>
+</section>
+
+<section id="journal" class="page hidden">
+  <div class="card">
+    <h2>mood tracker & journal 🌷</h2>
+    <div class="subtitle">catat apa pun yang sedang kamu rasakan. nggak harus selalu positif.</div>
+    <h3>how are you feeling today?</h3>
+    <div class="mood-buttons" id="moodButtons">
+      <button class="mood" data-mood="😊">😊</button>
+      <button class="mood" data-mood="🥰">🥰</button>
+      <button class="mood" data-mood="😐">😐</button>
+      <button class="mood" data-mood="😔">😔</button>
+      <button class="mood" data-mood="😭">😭</button>
+      <button class="mood" data-mood="😡">😡</button>
+    </div>
+    <p class="subtitle" id="moodStatus">Pilih mood kamu hari ini.</p>
+  </div>
+  <div class="card">
+    <h3>＋ write your journal</h3>
+    <form id="journalForm">
+      <input type="hidden" id="journalEditId">
+      <label class="subtitle">Mood untuk catatan ini</label>
+      <select id="journalMood">
+        <option value="😊">😊 Senang</option><option value="🥰">🥰 Bahagia</option>
+        <option value="😐">😐 Biasa saja</option><option value="😔">😔 Sedih</option>
+        <option value="😭">😭 Sangat sedih</option><option value="😡">😡 Kesal</option>
+      </select>
+      <textarea id="journalText" placeholder="Tulis cerita hari ini..." required></textarea>
+      <button class="primary" type="submit" id="journalSubmit">simpan journal ♡</button>
+      <button class="small-btn hidden" type="button" id="cancelJournal" onclick="cancelJournalEdit()">batal edit</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="row between">
+      <h3>your journal history ♡</h3>
+      <input type="date" id="journalFilter" style="width:auto">
+    </div>
+    <button class="small-btn" onclick="clearJournalFilter()">lihat semua</button>
+    <div id="journalList"></div>
+  </div>
+</section>
+
+<section id="care" class="page hidden">
+  <div class="card">
+    <h2>little self-care corner 🧸</h2>
+    <div class="subtitle">hal kecil yang bisa membantu kamu merawat diri.</div>
+    <div id="careList"></div>
+  </div>
+  <div class="card">
+    <h3>✿ my own self-care activity</h3>
+    <form id="careForm" class="row">
+      <input id="careInput" placeholder="Contoh: minum air putih..." required>
+      <button class="primary">＋</button>
+    </form>
+  </div>
+</section>
+
+<section id="weekly" class="page hidden">
+  <div class="card">
+    <h2>weekly progress ♡</h2>
+    <div class="subtitle">lihat langkah kecil yang sudah kamu lakukan minggu ini.</div>
+    <div class="stat-grid">
+      <div class="stat"><small>jadwal selesai</small><strong id="weekSchedule">0</strong></div>
+      <div class="stat"><small>tugas selesai</small><strong id="weekTasks">0</strong></div>
+      <div class="stat"><small>catatan journal</small><strong id="weekJournal">0</strong></div>
+      <div class="stat"><small>self-care</small><strong id="weekCare">0</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>daily activity this week</h3>
+    <div id="weekDays"></div>
+  </div>
+  <div class="card">
+    <h3>♡ little note</h3>
+    <p style="font-size:13px;line-height:1.7">Progres bukan tentang seberapa cepat kamu sampai. Tapi tentang bagaimana kamu tetap mencoba, bahkan ketika langkahmu kecil. Kamu boleh bangga pada dirimu sendiri. 🌷</p>
+  </div>
+</section>
+
+<footer>made with love, for your little progress ♡</footer>
 </main>
+
 <script>
-const $=s=>document.querySelector(s);
-const todayKey=()=>new Date().toLocaleDateString('sv-SE');
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let tasks=load('mlp_tasks',[]), schedule=load('mlp_schedule',[['07:30','sarapan & bersiap'],['08:00','fokus tugas kuliah'],['10:00','istirahat sebentar'],['10:30','lanjut project'],['12:00','makan siang & zuhur'],['15:30','asar & rehat'],['18:00','maghrib & makan malam'],['19:30','belajar ringan / waktu pribadi'],['20:00','isya & persiapan tidur']]);
-let prayers=load('mlp_prayers_'+todayKey(),{}), period=load('mlp_period',false), mood=load('mlp_mood_'+todayKey(),''), care=load('mlp_care_'+todayKey(),{});
-$('#dateText').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));refresh()});
-function renderTasks(){let el=$('#taskList');el.innerHTML='';tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='item'+(t.done?' done':'');d.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span></span><button class="soft">hapus</button>`;d.querySelector('span').textContent=t.name;d.querySelector('input').onchange=e=>{tasks[i].done=e.target.checked;save('mlp_tasks',tasks);refresh()};d.querySelector('button').onclick=()=>{tasks.splice(i,1);save('mlp_tasks',tasks);refresh()};el.append(d)});$('#todayTasks').innerHTML='';tasks.filter(t=>!t.done).slice(0,4).forEach(t=>{let p=document.createElement('p');p.textContent='♡ '+t.name;$('#todayTasks').append(p)});if(!tasks.some(t=>!t.done))$('#todayTasks').textContent='belum ada tugas aktif. kamu boleh menikmati waktu istirahat juga.'}
-$('#addTask').onclick=()=>{let v=$('#taskInput').value.trim();if(!v)return;tasks.push({name:v,done:false});$('#taskInput').value='';save('mlp_tasks',tasks);refresh()};
-function renderSchedule(){let el=$('#scheduleList');el.innerHTML='';schedule.sort((a,b)=>a[0].localeCompare(b[0])).forEach((s,i)=>{let d=document.createElement('div');d.className='item';let tm=document.createElement('b');tm.textContent=s[0];let tx=document.createElement('span');tx.textContent=s[1];let del=document.createElement('button');del.className='soft';del.textContent='hapus';del.onclick=()=>{schedule.splice(i,1);save('mlp_schedule',schedule);renderSchedule()};d.append(tm,tx,del);el.append(d)})}
-$('#addSchedule').onclick=()=>{let t=$('#newTime').value,a=$('#newActivity').value.trim();if(!t||!a)return;schedule.push([t,a]);save('mlp_schedule',schedule);$('#newActivity').value='';renderSchedule()};
-function renderPrayer(){ $('#periodToggle').textContent=period?'selesai haid / matikan mode':'aktifkan mode haid';$('#periodStatus').textContent=period?'mode haid aktif':'mode haid nonaktif';$('#prayerArea').style.display=period?'none':'block';$('#periodNote').style.display=period?'block':'none';let el=$('#prayerList');el.innerHTML='';['Subuh','Zuhur','Asar','Maghrib','Isya'].forEach(n=>{let d=document.createElement('div');d.className='item'+(prayers[n]?' done':'');let c=document.createElement('input');c.type='checkbox';c.checked=!!prayers[n];c.onchange=()=>{prayers[n]=c.checked;save('mlp_prayers_'+todayKey(),prayers);renderPrayer();refreshStats()};let s=document.createElement('span');s.textContent=n;d.append(c,s);el.append(d)})}
-$('#periodToggle').onclick=()=>{period=!period;save('mlp_period',period);renderPrayer();refreshStats()};
-document.querySelectorAll('#moods button').forEach(b=>b.onclick=()=>{mood=b.dataset.mood;save('mlp_mood_'+todayKey(),mood);$('#moodSelected').textContent='mood dipilih: '+mood;document.querySelectorAll('#moods button').forEach(x=>x.style.background=x===b?'#f4d5e2':'')});
-$('#moodSelected').textContent=mood?'mood hari ini: '+mood:'belum memilih mood';
-$('#journalText').value=load('mlp_journal_'+todayKey(),'');
-$('#saveJournal').onclick=()=>{save('mlp_journal_'+todayKey(),$('#journalText').value);$('#journalStatus').textContent='catatan tersimpan ♡';refresh()};
-const careItems=['minum air putih','makan dengan cukup','istirahat dari layar','rapikan area kecil','siapkan kebutuhan untuk besok'];
-function renderCare(){let el=$('#careList');el.innerHTML='';careItems.forEach((n,i)=>{let d=document.createElement('div');d.className='item'+(care[i]?' done':'');let c=document.createElement('input');c.type='checkbox';c.checked=!!care[i];c.onchange=()=>{care[i]=c.checked;save('mlp_care_'+todayKey(),care);renderCare()};let s=document.createElement('span');s.textContent=n;d.append(c,s);el.append(d)})}
-function refreshStats(){let done=tasks.filter(t=>t.done).length;$('#taskStat').textContent=done+'/'+tasks.length;let pd=period?0:Object.values(prayers).filter(Boolean).length;$('#prayerStat').textContent=period?'—':pd+'/5'}
-function refresh(){renderTasks();renderPrayer();renderCare();refreshStats();let journals=Object.keys(localStorage).filter(k=>k.startsWith('mlp_journal_')&&localStorage.getItem(k)!=='""').length;$('#weekTasks').textContent=tasks.filter(t=>t.done).length;$('#weekDays').textContent=journals;$('#weekMessage').textContent=tasks.length?'setiap langkah kecil tetap berarti. lihat apa yang sudah kamu usahakan, bukan cuma yang belum selesai.':'mulai dari satu tugas kecil saat kamu siap.'}
-let timer=null;$('#notifyBtn').onclick=async()=>{if(!('Notification'in window)){ $('#notifyStatus').textContent='browser ini belum mendukung notifikasi.';return}let p=await Notification.requestPermission();if(p!=='granted'){$('#notifyStatus').textContent='izin notifikasi belum diberikan.';return}new Notification('my little progress ♡',{body:'jangan lupa minum air dan istirahat sebentar.'});if(timer)clearInterval(timer);timer=setInterval(()=>new Notification('waktunya rehat 🌷',{body:'tarik napas, minum air, dan istirahat sebentar ya.'}),60*60*1000);$('#notifyStatus').textContent='pengingat aktif selama halaman tetap terbuka.'};
-renderSchedule();refresh();
+const $ = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString('en-CA');
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+let schedules = read('mlp_schedules', {});
+let tasks = read('mlp_tasks', []);
+let prayers = read('mlp_prayers', {});
+let journals = read('mlp_journals', []);
+let moods = read('mlp_moods', {});
+let care = read('mlp_care', []);
+let period = read('mlp_period', false);
+
+const defaultSchedule = [
+  ['09:00','Bangun, mandi & sarapan','Rutinitas'],
+  ['09:30','Fokus tugas kuliah','Kuliah'],
+  ['11:00','Istirahat','Istirahat'],
+  ['11:30','Lanjut project','Project'],
+  ['12:00','Makan siang & Zuhur','Ibadah'],
+  ['15:30','Asar & istirahat','Ibadah'],
+  ['18:00','Magrib & makan malam','Ibadah'],
+  ['19:30','Waktu pribadi','Self-care'],
+  ['20:00','Isya & persiapan tidur','Ibadah']
+];
+
+const prayerNames = ['Subuh','Zuhur','Asar','Magrib','Isya'];
+const careDefaults = [
+  'Minum air putih yang cukup',
+  'Makan dengan teratur',
+  'Istirahat dari layar',
+  'Merapikan tempat tidur',
+  'Mandi dan merawat diri',
+  'Melakukan peregangan ringan'
+];
+
+function startApp() {
+  $('cover').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('scheduleDate').value = today();
+  $('todayLabel').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  $('greeting').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('periodMode').checked = period;
+  renderAll();
+}
+
+$('navigation').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  $(btn.dataset.tab).classList.remove('hidden');
+  renderAll();
+});
+
+function getDaySchedule(date=today()) {
+  if (!schedules[date]) {
+    schedules[date] = defaultSchedule.map(x=>({
+      id:uid(),time:x[0],title:x[1],category:x[2],note:'',done:false
+    }));
+    save('mlp_schedules',schedules);
+  }
+  return schedules[date];
+}
+
+function renderSchedule() {
+  const date = $('scheduleDate').value || today();
+  const list = getDaySchedule(date).sort((a,b)=>a.time.localeCompare(b.time));
+  $('scheduleList').innerHTML = list.length ? list.map(item=>`
+    <div class="item">
+      <input type="checkbox" ${item.done?'checked':''} onchange="toggleSchedule('${item.id}',this.checked,'${date}')">
+      <div class="item-main">
+        <div class="item-title ${item.done?'done':''}">${esc(item.time)} · ${esc(item.title)}</div>
+        <div class="item-meta">${esc(item.category)} ${item.note?'· '+esc(item.note):''}</div>
+      </div>
+      <div class="actions">
+        <button class="small-btn" onclick="editSchedule('${item.id}','${date}')">edit</button>
+        <button class="small-btn danger" onclick="deleteSchedule('${item.id}','${date}')">×</button>
+      </div>
+    </div>`).join('') : '<div class="empty">Belum ada jadwal.</div>';
+  renderHomeSchedule();
+  renderHomeStats();
+}
+$('scheduleDate').addEventListener('change',renderSchedule);
+
+$('scheduleForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const date=$('scheduleDate').value||today();
+  getDaySchedule(date).push({
+    id:uid(),time:$('scheduleTime').value,title:$('scheduleTitle').value.trim(),
+    category:$('scheduleCategory').value,note:$('scheduleNote').value.trim(),done:false
+  });
+  save('mlp_schedules',schedules);
+  e.target.reset();$('scheduleTime').value='09:00';renderAll();
+});
+function toggleSchedule(id,done,date) {
+  const item=getDaySchedule(date).find(x=>x.id===id);
+  if(item)item.done=done;
+  save('mlp_schedules',schedules);renderAll();
+}
+function editSchedule(id,date) {
+  const item=getDaySchedule(date).find(x=>x.id===id);
+  if(!item)return;
+  const time=prompt('Ubah jam (HH:MM):',item.time);
+  if(time===null)return;
+  if(!/^\d{2}:\d{2}$/.test(time)){alert('Format jam harus HH:MM');return;}
+  const title=prompt('Ubah nama kegiatan:',item.title);
+  if(title===null)return;
+  const note=prompt('Catatan kegiatan:',item.note||'');
+  if(note===null)return;
+  const category=prompt('Kategori:',item.category);
+  if(category===null)return;
+  item.time=time;item.title=title.trim()||item.title;
+  item.note=note;item.category=category;
+  save('mlp_schedules',schedules);renderAll();
+}
+function deleteSchedule(id,date) {
+  if(!confirm('Hapus kegiatan ini?'))return;
+  schedules[date]=getDaySchedule(date).filter(x=>x.id!==id);
+  save('mlp_schedules',schedules);renderAll();
+}
+function renderHomeSchedule() {
+  $('homeSchedule').innerHTML=getDaySchedule().slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`
+    <div class="item">
+      <span>${x.done?'♡':'○'}</span>
+      <div class="item-main"><div class="item-title ${x.done?'done':''}">${esc(x.time)} · ${esc(x.title)}</div></div>
+    </div>`).join('');
+}
+
+$('taskForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  tasks.push({id:uid(),title:$('taskTitle').value.trim(),type:$('taskType').value,
+    deadline:$('taskDeadline').value,note:$('taskNote').value,done:false,created:today()});
+  save('mlp_tasks',tasks);e.target.reset();renderAll();
+});
+function renderTasks() {
+  $('taskList').innerHTML=tasks.length?tasks.slice().reverse().map(t=>`
+    <div class="item">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)">
+      <div class="item-main">
+        <div class="item-title ${t.done?'done':''}">${esc(t.title)}</div>
+        <div class="item-meta"><span class="tag">${esc(t.type)}</span> ${t.deadline?'· Deadline '+esc(t.deadline):''}<br>${esc(t.note||'')}</div>
+      </div>
+      <div class="actions">
+        <button class="small-btn" onclick="editTask('${t.id}')">edit</button>
+        <button class="small-btn danger" onclick="deleteTask('${t.id}')">×</button>
+      </div>
+    </div>`).join(''):'<div class="empty">Belum ada tugas. Tambahkan satu hal kecil dulu ♡</div>';
+}
+function toggleTask(id,done){const t=tasks.find(x=>x.id===id);if(t)t.done=done;save('mlp_tasks',tasks);renderAll()}
+function editTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  const title=prompt('Nama tugas:',t.title);if(title===null)return;
+  const deadline=prompt('Deadline (YYYY-MM-DD):',t.deadline||'');if(deadline===null)return;
+  const note=prompt('Catatan:',t.note||'');if(note===null)return;
+  t.title=title;t.deadline=deadline;t.note=note;save('mlp_tasks',tasks);renderAll();
+}
+function deleteTask(id){if(!confirm('Hapus tugas ini?'))return;tasks=tasks.filter(x=>x.id!==id);save('mlp_tasks',tasks);renderAll()}
+
+$('periodMode').addEventListener('change',e=>{
+  period=e.target.checked;save('mlp_period',period);renderPrayer();renderHomeStats();
+});
+function renderPrayer(){
+  $('prayerContent').classList.toggle('hidden',period);
+  $('periodMessage').classList.toggle('hidden',!period);
+  if(period)return;
+  const date=today();if(!prayers[date])prayers[date]={};
+  $('prayerList').innerHTML=prayerNames.map(name=>`
+    <div class="item">
+      <input type="checkbox" ${prayers[date][name]?'checked':''} onchange="togglePrayer('${name}',this.checked)">
+      <div class="item-main"><div class="item-title">${name}</div><div class="item-meta">Checklist salat ${name}</div></div>
+    </div>`).join('');
+}
+function togglePrayer(name,done){
+  const date=today();if(!prayers[date])prayers[date]={};
+  prayers[date][name]=done;save('mlp_prayers',prayers);renderAll();
+}
+
+$('moodButtons').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mood]');if(!b)return;
+  moods[today()]=b.dataset.mood;save('mlp_moods',moods);renderMood();
+});
+function renderMood(){
+  const mood=moods[today()]||'';
+  document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('selected',b.dataset.mood===mood));
+  $('moodStatus').textContent=mood?'Mood hari ini: '+mood:'Pilih mood kamu hari ini.';
+  $('statMood').textContent=mood||'—';
+  $('journalMood').value=mood||'😊';
+}
+
+$('journalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=$('journalEditId').value;
+  const text=$('journalText').value.trim();if(!text)return;
+  if(id){
+    const entry=journals.find(x=>x.id===id);
+    if(entry){entry.text=text;entry.mood=$('journalMood').value;}
+  } else {
+    journals.unshift({id:uid(),text,mood:$('journalMood').value,date:today(),created:new Date().toISOString()});
+  }
+  save('mlp_journals',journals);cancelJournalEdit();renderAll();
+});
+function renderJournals(){
+  const filter=$('journalFilter').value;
+  const list=journals.filter(x=>!filter||x.date===filter);
+  $('journalList').innerHTML=list.length?list.map(x=>`
+    <div class="entry">
+      <div class="row between">
+        <strong>${x.mood} <small>${esc(x.date)} · ${new Date(x.created).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</small></strong>
+        <div class="actions">
+          <button class="small-btn" onclick="editJournal('${x.id}')">edit</button>
+          <button class="small-btn danger" onclick="deleteJournal('${x.id}')">hapus</button>
+        </div>
+      </div>
+      <p>${esc(x.text)}</p>
+    </div>`).join(''):'<div class="empty">Belum ada catatan di tanggal ini. ♡</div>';
+}
+$('journalFilter').addEventListener('change',renderJournals);
+function editJournal(id){
+  const x=journals.find(j=>j.id===id);if(!x)return;
+  $('journalEditId').value=x.id;$('journalText').value=x.text;$('journalMood').value=x.mood;
+  $('journalSubmit').textContent='simpan perubahan ♡';
+  $('cancelJournal').classList.remove('hidden');
+  $('journalText').focus();
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function cancelJournalEdit(){
+  $('journalForm').reset();$('journalEditId').value='';
+  $('journalSubmit').textContent='simpan journal ♡';
+  $('cancelJournal').classList.add('hidden');
+}
+function deleteJournal(id){
+  if(!confirm('Hapus catatan journal ini?'))return;
+  journals=journals.filter(x=>x.id!==id);save('mlp_journals',journals);renderAll();
+}
+function clearJournalFilter(){$('journalFilter').value='';renderJournals()}
+
+$('careForm').addEventListener('submit',e=>{
+  e.preventDefault();care.push({id:uid(),title:$('careInput').value.trim(),done:false,date:today()});
+  save('mlp_care',care);$('careInput').value='';renderCare();
+});
+function renderCare(){
+  const list=[...careDefaults.map((title,i)=>({id:'default'+i,title,done:read('mlp_care_default',{})['default'+i]||false})),...care];
+  $('careList').innerHTML=list.map(x=>`
+    <div class="item">
+      <input type="checkbox" ${x.done?'checked':''} onchange="toggleCare('${x.id}',this.checked)">
+      <div class="item-main"><div class="item-title ${x.done?'done':''}">${esc(x.title)}</div></div>
+      ${!x.id.startsWith('default')?`<button class="small-btn danger" onclick="deleteCare('${x.id}')">×</button>`:''}
+    </div>`).join('');
+}
+function toggleCare(id,done){
+  if(id.startsWith('default')){
+    const d=read('mlp_care_default',{});d[id]=done;save('mlp_care_default',d);
+  }else{const x=care.find(c=>c.id===id);if(x)x.done=done;save('mlp_care',care)}
+  renderCare();renderWeekly();
+}
+function deleteCare(id){care=care.filter(x=>x.id!==id);save('mlp_care',care);renderCare()}
+
+function renderHomeStats(){
+  const s=getDaySchedule();const sd=s.filter(x=>x.done).length;
+  const td=tasks.filter(x=>x.done).length;
+  const pd=period?0:Object.values(prayers[today()]||{}).filter(Boolean).length;
+  const total=s.length+tasks.length+(period?0:5);
+  const percent=total?Math.round((sd+td+pd)/total*100):0;
+  $('homePercent').textContent=percent+'%';$('homeBar').style.width=percent+'%';
+  $('statSchedule').textContent=sd+'/'+s.length;
+  $('statTasks').textContent=td+'/'+tasks.length;
+  $('statPrayer').textContent=period?'—':pd+'/5';
+}
+function weekDates(){
+  const now=new Date();const day=(now.getDay()+6)%7;
+  const monday=new Date(now);monday.setDate(now.getDate()-day);
+  return Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d.toLocaleDateString('en-CA')});
+}
+function renderWeekly(){
+  const dates=weekDates();
+  let sched=0,task=0,journal=0,careDone=0;
+  dates.forEach(d=>{
+    sched+=(schedules[d]||[]).filter(x=>x.done).length;
+    task+=tasks.filter(x=>x.done&&x.created===d).length;
+    journal+=journals.filter(x=>x.date===d).length;
+    careDone+=care.filter(x=>x.done&&x.date===d).length;
+  });
+  $('weekSchedule').textContent=sched;$('weekTasks').textContent=task;
+  $('weekJournal').textContent=journal;$('weekCare').textContent=careDone;
+  $('weekDays').innerHTML=dates.map(d=>{
+    const n=(schedules[d]||[]).filter(x=>x.done).length;
+    const total=(schedules[d]||[]).length;
+    const label=new Date(d+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric'});
+    return `<div style="margin:13px 0">
+      <div class="row between"><span style="font-size:12px">${label}</span><span class="subtitle">${n}/${total} jadwal</span></div>
+      <div class="progress"><span style="width:${total?n/total*100:0}%"></span></div>
+    </div>`;
+  }).join('');
+}
+function renderAll(){
+  renderSchedule();renderTasks();renderPrayer();renderMood();renderJournals();renderCare();renderWeekly();renderHomeStats();
+}
+function esc(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+let notified=new Set();
+async function enableNotifications(){
+  if(!('Notification'in window)){alert('Browser ini belum mendukung notifikasi.');return}
+  const permission=await Notification.requestPermission();
+  $('notificationStatus').textContent=permission==='granted'?'Notifikasi aktif ♡':'Izin notifikasi belum diberikan.';
+}
+function checkReminders(){
+  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  const now=new Date();const key=today()+'-'+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  if(notified.has(key))return;
+  const item=getDaySchedule().find(x=>x.time===String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')&&!x.done);
+  if(item){
+    new Notification('My Little Progress ♡',{body:'Waktunya: '+item.title});
+    notified.add(key);
+  }
+}
+setInterval(checkReminders,30000);
+
+startApp();
 </script>
-</body></html>
+</body>
+</html>
